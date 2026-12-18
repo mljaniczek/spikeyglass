@@ -138,7 +138,7 @@ print(fit)
 #>   Variables (p): 15
 #>   v0 ladder steps: 3
 #>   Total EM iterations: 34
-#>   Total time: 0.6 seconds
+#>   Total time: 0.7 seconds
 #>   Group 1: 31 non-zero edges (from precision)
 #>   Group 2: 32 non-zero edges (from precision)
 #>   Edges with P(inclusion) > 0.5: 32
