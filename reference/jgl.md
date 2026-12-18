@@ -131,11 +131,11 @@ sim <- simulate_ssjgl_data(K = 2, p = 10, n = 100, seed = 1)
 fit <- jgl(sim$data_list, penalty = "fused", lambda1 = 0.1, lambda2 = 0.05,
            return.whole.theta = TRUE)
 round(fit$theta[[1]][1:4, 1:4], 2)
-#>      V1    V2    V3    V4
-#> V1 0.92  0.16  0.13  0.00
-#> V2 0.16  0.89  0.27 -0.06
-#> V3 0.13  0.27  0.80 -0.06
-#> V4 0.00 -0.06 -0.06  0.88
+#>      V1   V2    V3    V4
+#> V1 1.01 0.15  0.17  0.00
+#> V2 0.15 0.72  0.16  0.00
+#> V3 0.17 0.16  0.74 -0.04
+#> V4 0.00 0.00 -0.04  0.89
 # partial correlations, one matrix per group
 pc <- lapply(fit$theta, precision_to_pcor)
 ```
