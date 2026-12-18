@@ -190,11 +190,11 @@ edge-specific penalties.</p></div>
 <span class="r-in"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu">jgl</span><span class="op">(</span><span class="va">sim</span><span class="op">$</span><span class="va">data_list</span>, penalty <span class="op">=</span> <span class="st">"fused"</span>, lambda1 <span class="op">=</span> <span class="fl">0.1</span>, lambda2 <span class="op">=</span> <span class="fl">0.05</span>,</span></span>
 <span class="r-in"><span>           return.whole.theta <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span></span>
 <span class="r-in"><span><span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">round</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">theta</span><span class="op">[[</span><span class="fl">1</span><span class="op">]</span><span class="op">]</span><span class="op">[</span><span class="fl">1</span><span class="op">:</span><span class="fl">4</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">4</span><span class="op">]</span>, <span class="fl">2</span><span class="op">)</span></span></span>
-<span class="r-out co"><span class="r-pr">#&gt;</span>      V1   V2    V3    V4</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V1 1.01 0.15  0.17  0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V2 0.15 0.72  0.16  0.00</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V3 0.17 0.16  0.74 -0.04</span>
-<span class="r-out co"><span class="r-pr">#&gt;</span> V4 0.00 0.00 -0.04  0.89</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span>      V1    V2    V3    V4</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V1 0.92  0.16  0.13  0.00</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V2 0.16  0.89  0.27 -0.06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V3 0.13  0.27  0.80 -0.06</span>
+<span class="r-out co"><span class="r-pr">#&gt;</span> V4 0.00 -0.06 -0.06  0.88</span>
 <span class="r-in"><span><span class="co"># partial correlations, one matrix per group</span></span></span>
 <span class="r-in"><span><span class="va">pc</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">theta</span>, <span class="va">precision_to_pcor</span><span class="op">)</span></span></span>
 </code></pre></div>

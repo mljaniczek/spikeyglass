@@ -137,11 +137,11 @@ print(fit)
 #>   Groups (K): 2
 #>   Variables (p): 15
 #>   v0 ladder steps: 3
-#>   Total EM iterations: 47
-#>   Total time: 1.0 seconds
-#>   Group 1: 29 non-zero edges (from precision)
-#>   Group 2: 31 non-zero edges (from precision)
-#>   Edges with P(inclusion) > 0.5: 31
+#>   Total EM iterations: 34
+#>   Total time: 0.6 seconds
+#>   Group 1: 31 non-zero edges (from precision)
+#>   Group 2: 32 non-zero edges (from precision)
+#>   Edges with P(inclusion) > 0.5: 32
 ```
 
 ## Extract results
@@ -162,10 +162,10 @@ adj_hat <- extract_adjacency(fit, threshold = 0.5)
 
 cat("Estimated edges (Group 1):",
     sum(adj_hat[[1]][upper.tri(adj_hat[[1]])]), "\n")
-#> Estimated edges (Group 1): 31
+#> Estimated edges (Group 1): 32
 cat("Estimated edges (Group 2):",
     sum(adj_hat[[2]][upper.tri(adj_hat[[2]])]), "\n")
-#> Estimated edges (Group 2): 31
+#> Estimated edges (Group 2): 32
 ```
 
 ## Evaluate performance
@@ -184,11 +184,11 @@ metrics <- compute_metrics(
 cat("=== Overall Performance ===\n")
 #> === Overall Performance ===
 cat(sprintf("Mean TPR: %.3f\n", metrics$overall$mean_TPR))
-#> Mean TPR: 0.947
+#> Mean TPR: 0.965
 cat(sprintf("Mean FPR: %.3f\n", metrics$overall$mean_FPR))
-#> Mean FPR: 0.045
+#> Mean FPR: 0.052
 cat(sprintf("Mean AUC: %.3f\n", metrics$overall$mean_AUC))
-#> Mean AUC: 0.954
+#> Mean AUC: 0.958
 
 for (k in 1:2) {
   cat(sprintf("\n--- Group %d ---\n", k))
@@ -199,14 +199,14 @@ for (k in 1:2) {
 }
 #> 
 #> --- Group 1 ---
-#>   TP=25, FP=6, TN=72, FN=2
-#>   TPR=0.926, FPR=0.077, F1=0.862
-#>   Frobenius norm: 2.390
+#>   TP=26, FP=6, TN=72, FN=1
+#>   TPR=0.963, FPR=0.077, F1=0.881
+#>   Frobenius norm: 2.284
 #> 
 #> --- Group 2 ---
-#>   TP=30, FP=1, TN=73, FN=1
-#>   TPR=0.968, FPR=0.014, F1=0.968
-#>   Frobenius norm: 4.747
+#>   TP=30, FP=2, TN=72, FN=1
+#>   TPR=0.968, FPR=0.027, F1=0.952
+#>   Frobenius norm: 4.743
 ```
 
 ### ROC curve
@@ -246,18 +246,18 @@ de <- diff_edges(fit, Y = sim$data_list, B = 20)
 de
 #> <ssjgl_diff_edges>
 #>   group 1 vs group 2, pcor scale, permutation (B = 20), v0 step 3
-#>   16 of 105 edges selected at BH-adjusted p < 0.05
-#>   i  j node1 node2  est_g1 est_g2   diff   pvalue   p_adj selected
-#>  11 13   V11   V13  0.3668 -0.329  0.696 0.000476 0.00833     TRUE
-#>   3  4    V3    V4  0.2888 -0.300  0.589 0.000476 0.00833     TRUE
-#>  12 13   V12   V13 -0.2964  0.264 -0.560 0.000476 0.00833     TRUE
-#>   4  5    V4    V5  0.2089 -0.285  0.494 0.000476 0.00833     TRUE
-#>  11 12   V11   V12  0.2532 -0.177  0.430 0.000476 0.00833     TRUE
-#>   7 15    V7   V15 -0.1467  0.234 -0.380 0.000476 0.00833     TRUE
-#>  14 15   V14   V15 -0.0988  0.242 -0.340 0.000952 0.01111     TRUE
-#>   3 11    V3   V11 -0.0237  0.299 -0.323 0.000952 0.01111     TRUE
-#>   3 13    V3   V13  0.0000  0.316 -0.316 0.000952 0.01111     TRUE
-#>   8 11    V8   V11  0.0000 -0.289  0.289 0.001428 0.01499     TRUE
+#>   13 of 105 edges selected at BH-adjusted p < 0.05
+#>   i  j node1 node2  est_g1  est_g2   diff   pvalue p_adj selected
+#>   9 11    V9   V11 -0.3612  0.3417 -0.703 0.000476 0.005     TRUE
+#>   4  5    V4    V5  0.3515 -0.3112  0.663 0.000476 0.005     TRUE
+#>  11 13   V11   V13  0.2083 -0.3683  0.577 0.000476 0.005     TRUE
+#>  12 13   V12   V13 -0.2287  0.3158 -0.544 0.000476 0.005     TRUE
+#>   9 10    V9   V10 -0.2918  0.2262 -0.518 0.000476 0.005     TRUE
+#>   3  4    V3    V4  0.2077 -0.2992  0.507 0.000476 0.005     TRUE
+#>  14 15   V14   V15 -0.1900  0.2904 -0.480 0.000476 0.005     TRUE
+#>   7 15    V7   V15 -0.1180  0.2799 -0.398 0.000476 0.005     TRUE
+#>   3 13    V3   V13 -0.0499  0.3219 -0.372 0.000476 0.005     TRUE
+#>  10 12   V10   V12 -0.2844  0.0815 -0.366 0.000476 0.005     TRUE
 #>  prob_dissimilar
 #>                1
 #>                1
@@ -269,7 +269,7 @@ de
 #>                1
 #>                1
 #>                1
-#>   ... and 6 more
+#>   ... and 3 more
 ```
 
 The result is a data frame with one row per edge (`i`, `j`, `node1`,

@@ -37,8 +37,8 @@ summary(fit)
 #> 
 #> Edge counts per v0 step:
 #>      Group1 Group2
-#> v0_1     24     23
+#> v0_1     24     24
 #> 
-#> EM iterations per step: 7 
-#> Pi_delta per step: 0.5333 
+#> EM iterations per step: 11 
+#> Pi_delta per step: 0.5552 
 ```
