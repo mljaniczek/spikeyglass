@@ -58,3 +58,4 @@ data-raw/pip-collapse-diagnostic-steps.csv
 .claude/worktrees/
 .claude/settings.local.json
 .positai
+CLAUDE.md
